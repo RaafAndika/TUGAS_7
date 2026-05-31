@@ -28,16 +28,16 @@ class MenuActivity : AppCompatActivity() {
         rvMenu.layoutManager = LinearLayoutManager(this)
 
         listKontak = arrayListOf(
-            ItemMenu("Andi Saputra", "081234567001"),
-            ItemMenu("Budi Hartono", "081234567002"),
-            ItemMenu("Citra Lestari", "081234567003"),
-            ItemMenu("Dewi Anggraini", "081234567004"),
-            ItemMenu("Eko Pratama", "081234567005"),
-            ItemMenu("Fitri Wulandari", "081234567006"),
-            ItemMenu("Galih Ramadhan", "081234567007"),
-            ItemMenu("Hani Oktavia", "081234567008"),
-            ItemMenu("Indra Kurniawan", "081234567009"),
-            ItemMenu("Joko Susanto", "081234567010")
+            ItemMenu("Andi Saputra", "081234567001", "Jl. Perumnas 1, Jayapura"),
+            ItemMenu("Budi Hartono", "081234567002", "Jl. Perumnas 2, Jayapura"),
+            ItemMenu("Citra Lestari", "081234567003", "Gang ABC Abepura"),
+            ItemMenu("Dewi Anggraini", "081234567004", "751 Sentani"),
+            ItemMenu("Eko Pratama", "081234567005", "Jl. Kampung Toladan, Sentani"),
+            ItemMenu("Fitri Wulandari", "081234567006", "Perumnas 1 Waena"),
+            ItemMenu("Galih Ramadhan", "081234567007", "Asrama Pulu"),
+            ItemMenu("Hani Oktavia", "081234567008", "Perumas 3"),
+            ItemMenu("Indra Kurniawan", "081234567009", "Gang AHo 13"),
+            ItemMenu("Joko Susanto", "081234567010", "Belakang USTJ")
         )
 
         val adapter = MenuAdapter(listKontak)

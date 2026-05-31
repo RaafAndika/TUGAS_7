@@ -58,6 +58,15 @@
                 android:textColor="@color/text_muted"
                 android:textSize="18sp" />
 
+            <TextView
+                android:id="@+id/tvDetailAlamat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Alamat kontak"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp" />
+
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>

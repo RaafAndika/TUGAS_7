@@ -36,6 +36,7 @@ class MenuAdapter(
             val intent = Intent(holder.itemView.context, DetailMenuActivity::class.java)
             intent.putExtra("nama", item.nama)
             intent.putExtra("nomor", item.nomor)
+            intent.putExtra("alamat", item.alamat)
             holder.itemView.context.startActivity(intent)
         }
 
@@ -71,7 +72,7 @@ class MenuAdapter(
                             type = "text/plain"
                             putExtra(
                                 Intent.EXTRA_TEXT,
-                                "Kontak: ${item.nama}\nNomor: ${item.nomor}"
+                                "Kontak: ${item.nama}\nNomor: ${item.nomor}\nAlamat: ${item.alamat}"
                             )
                         }
                         holder.itemView.context.startActivity(
