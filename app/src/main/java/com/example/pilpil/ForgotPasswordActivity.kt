@@ -7,12 +7,17 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
 
 class ForgotPasswordActivity : AppCompatActivity() {
+
+    private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_forgot_password)
+
+        auth = FirebaseAuth.getInstance()
 
         val etEmailForgot = findViewById<EditText>(R.id.etEmailForgot)
         val btnResetPassword = findViewById<Button>(R.id.btnResetPassword)
@@ -25,11 +30,26 @@ class ForgotPasswordActivity : AppCompatActivity() {
                 etEmailForgot.error = "Email wajib diisi"
                 etEmailForgot.requestFocus()
             } else {
-                Toast.makeText(this, "Link reset password dikirim", Toast.LENGTH_SHORT).show()
+                auth.sendPasswordResetEmail(email)
+                    .addOnCompleteListener { task ->
+                        if (task.isSuccessful) {
+                            Toast.makeText(
+                                this,
+                                "Link reset password dikirim ke email",
+                                Toast.LENGTH_SHORT
+                            ).show()
 
-                val intent = Intent(this, LoginActivity::class.java)
-                startActivity(intent)
-                finish()
+                            val intent = Intent(this, LoginActivity::class.java)
+                            startActivity(intent)
+                            finish()
+                        } else {
+                            Toast.makeText(
+                                this,
+                                "Gagal mengirim reset password: ${task.exception?.message}",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    }
             }
         }
 

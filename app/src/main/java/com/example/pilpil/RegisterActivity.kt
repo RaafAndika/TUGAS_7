@@ -7,12 +7,17 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
 
 class RegisterActivity : AppCompatActivity() {
+
+    private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
+
+        auth = FirebaseAuth.getInstance()
 
         val etNama = findViewById<EditText>(R.id.etNama)
         val etEmailRegister = findViewById<EditText>(R.id.etEmailRegister)
@@ -34,12 +39,26 @@ class RegisterActivity : AppCompatActivity() {
             } else if (password.isEmpty()) {
                 etPasswordRegister.error = "Password wajib diisi"
                 etPasswordRegister.requestFocus()
+            } else if (password.length < 6) {
+                etPasswordRegister.error = "Password minimal 6 karakter"
+                etPasswordRegister.requestFocus()
             } else {
-                Toast.makeText(this, "Register berhasil", Toast.LENGTH_SHORT).show()
+                auth.createUserWithEmailAndPassword(email, password)
+                    .addOnCompleteListener(this) { task ->
+                        if (task.isSuccessful) {
+                            Toast.makeText(this, "Register berhasil", Toast.LENGTH_SHORT).show()
 
-                val intent = Intent(this, LoginActivity::class.java)
-                startActivity(intent)
-                finish()
+                            val intent = Intent(this, LoginActivity::class.java)
+                            startActivity(intent)
+                            finish()
+                        } else {
+                            Toast.makeText(
+                                this,
+                                "Register gagal: ${task.exception?.message}",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    }
             }
         }
 

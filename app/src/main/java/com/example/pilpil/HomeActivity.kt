@@ -69,6 +69,8 @@ class HomeActivity : AppCompatActivity() {
         }
 
         btnLogout.setOnClickListener {
+            com.google.firebase.auth.FirebaseAuth.getInstance().signOut()
+
             val intent = Intent(this, LoginActivity::class.java)
             startActivity(intent)
             finish()

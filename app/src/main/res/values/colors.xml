@@ -1,20 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary_dark">#071739</color>
-    <color name="secondary_grayblue">#4B6382</color>
-    <color name="light_soft">#CDD5D8</color>
-    <color name="accent_brown">#A68868</color>
-    <color name="accent_beige">#E3C39D</color>
+
+    <!-- Base palette -->
+    <color name="primary_dark">#7B8FA1</color>
+    <color name="secondary_grayblue">#9AA6B2</color>
+    <color name="light_soft">#232A33</color>
+    <color name="accent_brown">#C7AE8B</color>
+    <color name="accent_beige">#F3EFEA</color>
+
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
-    <color name="background_app">#071739</color>
-    <color name="surface_card">#CDD5D8</color>
-    <color name="text_light">#E3C39D</color>
-    <color name="text_dark">#071739</color>
-    <color name="text_muted">#4B6382</color>
-    <color name="button_primary">#A68868</color>
-    <color name="button_text">#071739</color>
-    <color name="input_background">#CDD5D8</color>
-    <color name="toolbar_background">#071739</color>
-    <color name="toolbar_text">#E3C39D</color>
+
+    <!-- Existing app roles -->
+    <color name="background_app">#181C22</color>
+    <color name="surface_card">#232A33</color>
+    <color name="text_light">#F3EFEA</color>
+    <color name="text_dark">#F3EFEA</color>
+    <color name="text_muted">#B8B1AA</color>
+    <color name="button_primary">#7B8FA1</color>
+    <color name="button_text">#181C22</color>
+    <color name="input_background">#232A33</color>
+    <color name="toolbar_background">#1D232B</color>
+    <color name="toolbar_text">#F3EFEA</color>
+
+    <!-- Theme roles -->
+    <color name="pastel_background">#181C22</color>
+    <color name="pastel_surface">#232A33</color>
+    <color name="pastel_primary">#7B8FA1</color>
+    <color name="pastel_secondary">#9AA6B2</color>
+    <color name="pastel_accent">#C7AE8B</color>
+    <color name="pastel_text">#F3EFEA</color>
+    <color name="pastel_text_secondary">#B8B1AA</color>
+
 </resources>
